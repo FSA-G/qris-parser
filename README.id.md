@@ -1,8 +1,8 @@
 # qris-parser
 
 [![CI](https://github.com/FSA-G/qris-parser/actions/workflows/ci.yml/badge.svg)](https://github.com/FSA-G/qris-parser/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/qris-parser.svg)](https://www.npmjs.com/package/qris-parser)
-[![license](https://img.shields.io/npm/l/qris-parser.svg)](LICENSE)
+[![npm](https://img.shields.io/npm/v/@fsa-g/qris-parser.svg)](https://www.npmjs.com/package/@fsa-g/qris-parser)
+[![license](https://img.shields.io/npm/l/@fsa-g/qris-parser.svg)](LICENSE)
 
 Baca, periksa, dan buat payload **QRIS**, juga kode QR pembayaran **EMVCo merchant-presented** lainnya. Ubah QRIS statis menjadi dinamis lengkap dengan nominal dan biaya layanan dalam satu panggilan. Tanpa dependensi, berjalan di Node.js dan peramban, tersedia dalam ESM, CommonJS, dan tipe TypeScript.
 
@@ -16,12 +16,12 @@ Baca, periksa, dan buat payload **QRIS**, juga kode QR pembayaran **EMVCo mercha
 - **Memeriksa** sesuai EMVCo MPM v1.1: struktur TLV, CRC16-CCITT, objek wajib, posisi, format, panjang, serta kecocokan tip dan biaya. Setiap masalah punya kode tetap, path seperti `62.01`, dan pesan dalam bahasa Inggris dan Indonesia.
 - **Mengubah** statis ke dinamis (`toDynamic`) dan sebaliknya (`toStatic`). Hanya ID yang memang harus berubah yang disentuh; sisanya tetap sama persis dan urutannya tidak berubah.
 - **Membuat** payload dari kolom biasa, lengkap dengan CRC, lalu hasilnya diperiksa.
-- **Baris perintah**: `npx qris-parser validate <payload>`.
+- **Baris perintah**: `npx @fsa-g/qris-parser validate <payload>`.
 
 ## Pasang
 
 ```bash
-npm install qris-parser
+npm install @fsa-g/qris-parser
 ```
 
 Butuh Node.js 18 atau lebih baru, atau peramban modern. Tidak ada dependensi runtime dan tidak memakai API khusus Node.
@@ -31,7 +31,7 @@ Butuh Node.js 18 atau lebih baru, atau peramban modern. Tidak ada dependensi run
 ### Membaca QRIS
 
 ```ts
-import { parse } from 'qris-parser'
+import { parse } from '@fsa-g/qris-parser'
 
 const q = parse(payload) // teks di dalam kode QR
 
@@ -50,7 +50,7 @@ q.additionalData // { billNumber: 'INV-001', terminalLabel: 'T01', fields: { ...
 ### Memeriksa
 
 ```ts
-import { validate } from 'qris-parser'
+import { validate } from '@fsa-g/qris-parser'
 
 const r = validate(payload)
 r.valid // false
@@ -63,7 +63,7 @@ Beri `{ profile: 'emvco' }` untuk memeriksa aturan EMVCo saja, misalnya untuk ko
 ### Statis ke dinamis
 
 ```ts
-import { toDynamic } from 'qris-parser'
+import { toDynamic } from '@fsa-g/qris-parser'
 
 const dinamis = toDynamic(payloadStatis, {
   amount: 25000, // ID 54
@@ -79,7 +79,7 @@ Nominal ditulis apa adanya: `25000` menjadi `"25000"`, `23.7` menjadi `"23.70"`,
 ### Membuat
 
 ```ts
-import { build } from 'qris-parser'
+import { build } from '@fsa-g/qris-parser'
 
 const payload = build({
   qris: { nmid: 'ID1020012345678', criteria: 'UMI' }, // ID 51
@@ -99,17 +99,17 @@ Mata uang bawaan `360` (rupiah) dan negara `ID`. Semua nilai diperiksa, dan semu
 ### Baris perintah
 
 ```bash
-npx qris-parser parse    "<payload>"                  # JSON
-npx qris-parser validate "<payload>" [--profile emvco] [--json]
-npx qris-parser dynamic  "<payload>" --amount 25000 [--fee 1000 | --fee-percent 2.5 | --tip] [--bill INV-001]
-npx qris-parser static   "<payload>" [--remove-tip]
-npx qris-parser crc      "<data>"
+npx @fsa-g/qris-parser parse    "<payload>"                  # JSON
+npx @fsa-g/qris-parser validate "<payload>" [--profile emvco] [--json]
+npx @fsa-g/qris-parser dynamic  "<payload>" --amount 25000 [--fee 1000 | --fee-percent 2.5 | --tip] [--bill INV-001]
+npx @fsa-g/qris-parser static   "<payload>" [--remove-tip]
+npx @fsa-g/qris-parser crc      "<data>"
 ```
 
 Payload juga bisa dikirim lewat standar input. Pesan berbahasa Indonesia secara bawaan; tambahkan `--lang en` untuk bahasa Inggris. `validate` keluar dengan kode 1 bila payload tidak sah.
 
 ```
-$ npx qris-parser validate "<payload>"
+$ npx @fsa-g/qris-parser validate "<payload>"
 ERROR   [63] CRC_MISMATCH: CRC tertulis 0000, padahal hasil hitungnya 0EC1
 Tidak sah
 ```

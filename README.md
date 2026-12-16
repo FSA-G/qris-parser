@@ -1,8 +1,8 @@
 # qris-parser
 
 [![CI](https://github.com/FSA-G/qris-parser/actions/workflows/ci.yml/badge.svg)](https://github.com/FSA-G/qris-parser/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/qris-parser.svg)](https://www.npmjs.com/package/qris-parser)
-[![license](https://img.shields.io/npm/l/qris-parser.svg)](LICENSE)
+[![npm](https://img.shields.io/npm/v/@fsa-g/qris-parser.svg)](https://www.npmjs.com/package/@fsa-g/qris-parser)
+[![license](https://img.shields.io/npm/l/@fsa-g/qris-parser.svg)](LICENSE)
 
 Parse, validate and build **QRIS** payloads, the Indonesian standard QR for payments, and any other **EMVCo merchant-presented QR code**. Turn a static QRIS into a dynamic one with an amount and a service fee in one call. Zero dependencies, works in Node.js and the browser, ships ESM, CommonJS and TypeScript types.
 
@@ -16,12 +16,12 @@ Parse, validate and build **QRIS** payloads, the Indonesian standard QR for paym
 - **Validate** against EMVCo MPM v1.1: TLV structure, CRC16-CCITT, mandatory objects, positions, formats, lengths, tip and fee consistency. Each problem has a stable code, a path like `62.01`, and messages in English and Indonesian.
 - **Convert** static to dynamic (`toDynamic`) and back (`toStatic`). Only the IDs that must change are touched; everything else stays byte for byte in its original order.
 - **Build** a payload from plain fields, with the CRC computed and the result validated.
-- **CLI**: `npx qris-parser validate <payload>`.
+- **CLI**: `npx @fsa-g/qris-parser validate <payload>`.
 
 ## Install
 
 ```bash
-npm install qris-parser
+npm install @fsa-g/qris-parser
 ```
 
 Node.js 18 or newer, or any modern browser. The library has no runtime dependencies and uses no Node-only APIs.
@@ -31,7 +31,7 @@ Node.js 18 or newer, or any modern browser. The library has no runtime dependenc
 ### Read a QRIS
 
 ```ts
-import { parse } from 'qris-parser'
+import { parse } from '@fsa-g/qris-parser'
 
 const q = parse(payload) // the text inside the QR code
 
@@ -50,7 +50,7 @@ q.additionalData // { billNumber: 'INV-001', terminalLabel: 'T01', fields: { ...
 ### Validate
 
 ```ts
-import { validate } from 'qris-parser'
+import { validate } from '@fsa-g/qris-parser'
 
 const r = validate(payload)
 r.valid // false
@@ -63,7 +63,7 @@ Pass `{ profile: 'emvco' }` to check only the EMVCo rules, for example for QR co
 ### Static to dynamic
 
 ```ts
-import { toDynamic } from 'qris-parser'
+import { toDynamic } from '@fsa-g/qris-parser'
 
 const dynamic = toDynamic(staticPayload, {
   amount: 25000, // ID 54
@@ -79,7 +79,7 @@ Amounts are written as given: `25000` becomes `"25000"`, `23.7` becomes `"23.70"
 ### Build
 
 ```ts
-import { build } from 'qris-parser'
+import { build } from '@fsa-g/qris-parser'
 
 const payload = build({
   qris: { nmid: 'ID1020012345678', criteria: 'UMI' }, // ID 51
@@ -99,17 +99,17 @@ Currency defaults to `360` (rupiah) and country to `ID`. Every value is checked,
 ### Command line
 
 ```bash
-npx qris-parser parse    "<payload>"                  # JSON
-npx qris-parser validate "<payload>" [--profile emvco] [--json]
-npx qris-parser dynamic  "<payload>" --amount 25000 [--fee 1000 | --fee-percent 2.5 | --tip] [--bill INV-001]
-npx qris-parser static   "<payload>" [--remove-tip]
-npx qris-parser crc      "<data>"
+npx @fsa-g/qris-parser parse    "<payload>"                  # JSON
+npx @fsa-g/qris-parser validate "<payload>" [--profile emvco] [--json]
+npx @fsa-g/qris-parser dynamic  "<payload>" --amount 25000 [--fee 1000 | --fee-percent 2.5 | --tip] [--bill INV-001]
+npx @fsa-g/qris-parser static   "<payload>" [--remove-tip]
+npx @fsa-g/qris-parser crc      "<data>"
 ```
 
 The payload can also come from standard input. Messages are in Indonesian by default; add `--lang en` for English. `validate` exits with code 1 when the payload is invalid.
 
 ```
-$ npx qris-parser validate "<payload>" --lang en
+$ npx @fsa-g/qris-parser validate "<payload>" --lang en
 ERROR   [59] TOO_LONG: At most 25 characters allowed, got 26
 Invalid
 ```

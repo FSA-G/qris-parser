@@ -1,5 +1,5 @@
 {
-  "name": "qris-parser",
+  "name": "@fsa-g/qris-parser",
   "version": "0.1.0",
   "description": "Parse, validate (CRC16-CCITT) and build QRIS / EMVCo merchant-presented QR payloads, and turn a static QRIS into a dynamic one with an amount and fee. Zero dependencies.",
   "keywords": [
@@ -45,6 +45,9 @@
     "README.id.md",
     "CHANGELOG.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "engines": {
     "node": ">=18"
