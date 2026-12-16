@@ -1,0 +1,26 @@
+name: QRIS asli ditolak / Real QRIS rejected
+description: Aplikasi pembayaran menerima QRIS ini, tetapi qris-parser menolaknya / Payment apps accept this QRIS but qris-parser rejects it
+labels: [spec]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cukup tempel **kode galat dan path** dari `validate()`, bukan payload lengkap. Bila payload dibutuhkan, samarkan nama merchant, NMID, dan PAN.
+        Paste the **error code and path** from `validate()`, not the whole payload. If the payload is needed, mask the merchant name, NMID and PAN.
+  - type: input
+    id: issue
+    attributes:
+      label: Kode dan path / Code and path
+      placeholder: TOO_LONG @ 59
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Aplikasi yang menerima / App that accepts it
+      placeholder: Aplikasi bank atau dompet digital / bank or e-wallet app
+  - type: textarea
+    id: source
+    attributes:
+      label: Rujukan / Reference
+      description: Bagian spesifikasi EMVCo atau QRIS yang mendukung, bila ada / The EMVCo or QRIS section that supports it, if any

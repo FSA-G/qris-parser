@@ -1,0 +1,36 @@
+name: Laporan galat / Bug report
+description: Hasil yang salah atau galat yang tidak terduga / A wrong result or an unexpected error
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Jangan menempelkan QRIS asli milik merchant lain.** Payload QRIS memuat nama, NMID, dan nomor akun merchant. Ganti bagian yang tidak berpengaruh, atau buat contoh dengan `build()`.
+        **Do not paste a real merchant's QRIS.** A payload contains the merchant's name, NMID and account numbers. Replace parts that do not matter, or make an example with `build()`.
+  - type: textarea
+    id: code
+    attributes:
+      label: Kode / Code
+      description: Potongan kode terkecil yang menunjukkan masalahnya / The smallest snippet that shows the problem
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Hasil yang diharapkan / Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Hasil yang didapat / Actual result
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versi qris-parser dan Node.js / Versions
+      placeholder: qris-parser 0.1.0, Node 24
+    validations:
+      required: true
