@@ -1,0 +1,73 @@
+{
+  "name": "qris-parser",
+  "version": "0.1.0",
+  "description": "Parse, validate (CRC16-CCITT) and build QRIS / EMVCo merchant-presented QR payloads, and turn a static QRIS into a dynamic one with an amount and fee. Zero dependencies.",
+  "keywords": [
+    "qris",
+    "qr",
+    "qr-code",
+    "emv",
+    "emvco",
+    "emv-qr",
+    "merchant-presented",
+    "payment",
+    "crc16",
+    "indonesia",
+    "bank-indonesia",
+    "nmid"
+  ],
+  "license": "MIT",
+  "author": "FSA-G",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FSA-G/qris-parser.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FSA-G/qris-parser/issues"
+  },
+  "homepage": "https://github.com/FSA-G/qris-parser#readme",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "qris-parser": "./dist/bin.mjs"
+  },
+  "files": [
+    "dist",
+    "README.id.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "check:package": "publint --strict && attw --pack . --profile node16",
+    "smoke": "node scripts/smoke.mjs",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:package && npm run smoke"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.10",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
